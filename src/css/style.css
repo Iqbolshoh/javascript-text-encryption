@@ -31,9 +31,11 @@ h1 {
     color: #007BFF;
 }
 
-h2 {
-    font-size: 24px;
-    margin-bottom: 20px;
+.field-label {
+    display: block;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 12px;
     color: #333333;
 }
 
@@ -42,13 +44,14 @@ h2 {
     margin-bottom: 25px;
 }
 
-textarea {
+textarea,
+input {
     width: 100%;
-    padding: 15px 40px 15px 15px;
+    padding: 15px 52px 15px 15px;
     border-radius: 8px;
     border: 1px solid #CCCCCC;
     font-size: 16px;
-    resize: none;
+    resize: vertical;
     min-height: 200px;
     background-color: #FAFAFA;
     color: #333333;
@@ -56,30 +59,80 @@ textarea {
     box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
 }
 
-textarea:focus {
+input {
+    min-height: 0;
+    resize: none;
+    padding: 12px 50px 12px 15px;
+}
+
+textarea:focus,
+input:focus {
+    outline: none;
     border-color: #007BFF;
     background-color: #FFFFFF;
     box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.16), 0 0 0 2px rgba(0, 123, 255, .25);
 }
 
-textarea::placeholder {
+textarea::placeholder,
+input::placeholder {
     color: #6c757d;
 }
 
-.copy-icon {
+.icon-button {
     position: absolute;
-    top: 50%;
-    right: 15px;
-    transform: translateY(-50%);
-    font-size: 20px;
+    top: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
     cursor: pointer;
     color: #707070;
-    transition: color 0.3s ease, transform 0.3s ease;
+    transition: color 0.3s ease, background-color 0.3s ease;
 }
 
-.copy-icon:hover {
+.passphrase-row .icon-button {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.icon-button svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+.icon-button:hover,
+.icon-button:focus-visible {
     color: #007BFF;
-    transform: translateY(-50%) scale(1.1);
+    background-color: rgba(0, 123, 255, 0.08);
+}
+
+.icon-button:focus-visible {
+    outline: 2px solid #007BFF;
+    outline-offset: 1px;
+}
+
+.status {
+    min-height: 1.4em;
+    font-size: 15px;
+    color: #555555;
+}
+
+.status.success {
+    color: #1E7E34;
+}
+
+.status.warning {
+    color: #9A6700;
+}
+
+.status.error {
+    color: #C82333;
 }
 
 /* Responsive design */
@@ -93,8 +146,12 @@ textarea::placeholder {
         margin-bottom: 20px;
     }
 
-    h2 {
-        font-size: 20px;
-        margin-bottom: 15px;
+    .field-label {
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+
+    textarea {
+        min-height: 150px;
     }
 }
