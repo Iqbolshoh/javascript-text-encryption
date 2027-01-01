@@ -129,7 +129,7 @@ This project is released under the [MIT License](./LICENSE).
 
 ## 📬 Connect with Me
 
-💬 I love meeting new people and talking about tech, business and creative ideas. You can reach me here:
+💬 I love meeting new people and talking about tech, business and creative ideas. You can reach me on any of these platforms:
 
 <div align="center">
 
