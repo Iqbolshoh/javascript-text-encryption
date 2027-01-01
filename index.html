@@ -4,27 +4,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/3.1.9-1/crypto-js.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
     <title>Text Encryption</title>
     <link rel="icon" href="./favicon.ico">
     <link rel="stylesheet" href="./src/css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"
+        integrity="sha384-mgWScxWVKP8F7PBbpNp7i/aSb17kN0LcifBpahAplF3Mn0GR4/u1oMpWIm2rD8yY"
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </head>
 
 <body>
-    <div class="container">
+    <main class="container">
         <h1>Text Encryption</h1>
-        <h2>Encrypt Text</h2>
+
+        <label class="field-label" for="passphrase">Passphrase</label>
+        <div class="input-container passphrase-row">
+            <input id="passphrase" type="password" autocomplete="off" spellcheck="false"
+                placeholder="Enter a secret passphrase" oninput="refresh()">
+            <button type="button" class="icon-button" id="toggle-passphrase" onclick="togglePassphrase()"
+                aria-label="Show passphrase" title="Show passphrase">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-5 0-9.3 3.1-11 7 1.7 3.9 6 7 11 7s9.3-3.1 11-7c-1.7-3.9-6-7-11-7zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg>
+            </button>
+        </div>
+
+        <label class="field-label" for="text">Plain Text</label>
         <div class="input-container">
             <textarea id="text" placeholder="Enter text here" oninput="processText(1)"></textarea>
-            <i class="fas fa-copy copy-icon" onclick="copyText(1)"></i>
+            <button type="button" class="icon-button copy-button" onclick="copyText(1)"
+                aria-label="Copy plain text" title="Copy">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+            </button>
         </div>
-        <h2>Encrypted Text</h2>
+
+        <label class="field-label" for="encrypted">Encrypted Text</label>
         <div class="input-container">
             <textarea id="encrypted" placeholder="Encrypted text will appear here" oninput="processText(2)"></textarea>
-            <i class="fas fa-copy copy-icon" onclick="copyText(2)"></i>
+            <button type="button" class="icon-button copy-button" onclick="copyText(2)"
+                aria-label="Copy encrypted text" title="Copy">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+            </button>
         </div>
-    </div>
+
+        <p id="status-message" class="status" role="status" aria-live="polite"></p>
+    </main>
 
     <script src="./src/js/script.js"></script>
 </body>
